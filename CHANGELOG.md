@@ -7,6 +7,39 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 package adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.7] - 2026-12-13
+
+### Fixed
+
+- 适配 DSH `0.3.0-rc.1`：此前 `engines.dsh` 的上限 `<0.3.0-0` 把 0.3.x 全部判为不兼容，
+  DSH 在组合时整包跳过该 bundle（`incompatible-version`），三位小数的命中率读数不再出现。
+  上限放宽到 `<0.4.0-0`，0.2.x 与 0.3.x 宿主都能加载 / Adapted to DSH `0.3.0-rc.1`: the
+  `engines.dsh` upper bound `<0.3.0-0` rejected every 0.3.x release, so DSH skipped the whole
+  bundle at composition (`incompatible-version`) and the three-decimal readout disappeared.
+  The bound is now `<0.4.0-0`, so both 0.2.x and 0.3.x hosts load it.
+
+### Changed
+
+- `peerDependencies` 同时接受 0.3 宿主与 React 19：`@deepseek-ai/dsh-client-ui-slots` 与
+  `@deepseek-ai/dsh-client-ui-conversation` 改为 `^0.2.0-rc.1 || ^0.3.0-rc.1`，`react` 改为
+  `^18.2.0 || ^19.3.1`（DSH 0.2.3-alpha.2 起客户端运行 React 19.3）。插件只用到
+  `createElement`、`useRef`、`useLayoutEffect`，两代 React 下行为一致 / Peer ranges now accept
+  the 0.3 host and React 19; the plugin only uses `createElement`, `useRef` and
+  `useLayoutEffect`, which behave the same on both React generations.
+
+### Compatibility
+
+- 源码审计 DSH `0.3.0-rc.1`：`data-composer-stat="usage"`、`data-session-stats-usage`、
+  portaled tooltip（`data-portal` + `role="tooltip"`）、`data-conversation-session` /
+  `data-sidebar-right-session`、八种语言的 `stats.cacheHit` 与 `message.turnUsage.cacheHit`、
+  `useProjection('tokenUsage')`、三个计费桶与内置格式化器「部分命中不舍入成 100%」均未变化；
+  `conversation.composer.dock` 仍是 session 作用域的 list slot，仍向条目提供 `useProjection`。
+  宿主侧已确认 bundle 不再被拒并进入组合，并在 `0.3.0-rc.1` 宿主上刷新页面目视确认读数恢复正常 / Audited DSH
+  `0.3.0-rc.1` at source level: every anchor, all eight locale strings, the projection, the
+  billing buckets and the formatter's no-false-100% promise are unchanged, and the dock slot
+  still hands `useProjection` to its entries. The host confirmed the bundle composes again,
+  and the readout was confirmed visually on a `0.3.0-rc.1` host after a page refresh.
+
 ## [0.2.6] - 2026-11-23
 
 ### Fixed
