@@ -7,6 +7,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 package adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.8] - 2026-12-14
+
+### Changed
+
+- 移除 `engines.dsh` 的上限 `<0.4.0-0`，改为 `>=0.2.0-rc.1`：插件只依赖少量稳定的 DOM 锚点、`tokenUsage` 投影与 React 基础 API，功能正常时向上兼容所有后续 DSH 版本，不必每次 DSH 升级都重新发版 / Removed the `engines.dsh` upper bound `<0.4.0-0` in favour of `>=0.2.0-rc.1`: the plugin relies only on a few stable DOM anchors, the `tokenUsage` projection and basic React APIs, so it stays compatible with all future DSH versions without a release on every DSH upgrade.
+- `peerDependencies` 同步去掉上限（均为 optional，`engines.dsh` 存在时 DSH 只看它）：`@deepseek-ai/cordis` 改为 `>=4.0.1`，两个 `@deepseek-ai/dsh-client-ui-*` 改为 `>=0.2.0-rc.1`，`react` 改为 `>=18.2.0` / Peer ranges dropped their upper bounds too (all optional; DSH ignores peers when `engines.dsh` is present).
+
 ## [0.2.7] - 2026-12-13
 
 ### Fixed

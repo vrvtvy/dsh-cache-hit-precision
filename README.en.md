@@ -105,7 +105,9 @@ The desktop app manages its own profile exclusively, so it refuses
 
 ## Compatibility
 
-Built for DSH `0.2.0-rc.*`, `0.2.1-rc.*`, `0.2.2-*`, `0.2.3-*` and `0.3-*`, cold-booted
+Built for DSH `>=0.2.0-rc.1` with no upper bound: as long as the host still
+exposes the anchors and `tokenUsage` projection below, the plugin stays
+compatible with all future versions without a new release. Cold-booted
 for real on `0.2.2-alpha.2` (a full turn each in `zh` and `fr`; pill, full-reading
 tooltip and usage dialog agreed) and on `0.2.1-rc.4` (one `zh` turn, still refining
 without a tooltip). `0.2.3-alpha.1` and `0.3.0-rc.1` were audited at source level: the composer and
@@ -118,7 +120,8 @@ rendered by `@deepseek-ai/dsh-client-ui-chat`'s `StatsPills`; from 0.2.1 that ro
 is one dock entry per pill, so the anchor moved from the row container to the
 single pill and the plugin reads both. 0.2.2 widened the copy to eight locales
 and added the clipped-label tooltip; both are covered here. An upstream rework
-of that markup or copy may require a plugin update.
+of that markup or copy may require a plugin update. Otherwise higher DSH
+versions need no new release.
 
 The per-turn usage panel (`data-turn-usage-details`) is deliberately left
 alone: its cache-hit reading is a different aggregate — one turn rather than

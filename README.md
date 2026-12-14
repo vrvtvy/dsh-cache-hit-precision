@@ -90,7 +90,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-cache-hit-precision
 
 ## 兼容性
 
-面向 DSH `0.2.0-rc.*`、`0.2.1-rc.*`、`0.2.2-*`、`0.2.3-*` 与 `0.3-*`。已在真实宿主上冷启动验证
+面向 DSH `>=0.2.0-rc.1`，不设上限：只要宿主仍提供下述锚点与 `tokenUsage` 投影，插件即向上兼容所有后续版本，无需随 DSH 发版。已在真实宿主上冷启动验证
 `0.2.2-alpha.2`（`zh` 与 `fr` 各一轮完整会话，pill、全文 tooltip 与用量弹窗三处
 读数一致）与 `0.2.1-rc.4`（`zh` 一轮，无 tooltip 的结构照常精化）。`0.2.3-alpha.1`
 与 `0.3.0-rc.1` 已通过源码审计：统计行与用量弹窗锚点、八种语言文案、`tokenUsage`
@@ -99,7 +99,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-cache-hit-precision
 `@deepseek-ai/dsh-client-ui-chat` 的 `StatsPills` 渲染；0.2.1 起该行拆成每个 pill
 一个 dock entry，锚点从整行容器改为单个 pill，插件同时认两套锚点。0.2.2 起文案
 扩到八种语言、并在标签被截断时多一个全文 tooltip，两者插件都已覆盖。若上游重做了
-相关结构或文案，可能需要更新本插件。
+相关结构或文案，可能需要更新本插件。反之只要这些契约不变，更高版本的 DSH 无需重新发版即可兼容。
 
 每轮用量面板（`data-turn-usage-details`）被**有意**排除在外：它的缓存命中率是
 另一个口径——单轮而非整个会话——改写成 pill 的数字反而会误报。
